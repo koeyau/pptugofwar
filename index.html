@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TUG OF WAR: PAST PARTICIPLES (Grade 5)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-display: 'Fredoka', 'Inter', sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at 50% 0%, #f8fafc 0%, #e2e8f0 100%);
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Tactile Zero-Delay Multi-Touch Keys */
+    .touch-key {
+      touch-action: manipulation;
+      transition: transform 0.06s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.1s ease, box-shadow 0.06s ease;
+      box-shadow: 0 3px 0 rgba(15, 23, 42, 0.14);
+    }
+
+    .touch-key.key-pressed,
+    .touch-key:active {
+      transform: translateY(2px) scale(0.94);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.16);
+    }
+
+    .action-btn {
+      touch-action: manipulation;
+      transition: transform 0.07s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.12s ease, box-shadow 0.07s ease;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22);
+    }
+
+    .action-btn.key-pressed,
+    .action-btn:active {
+      transform: translateY(3px) scale(0.96);
+      box-shadow: 0 1px 0 rgba(15, 23, 42, 0.22);
+    }
+
+    /* Bouncy Letter Tile Pop-in */
+    @keyframes tilePopIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.45) translateY(8px);
+      }
+      65% {
+        opacity: 1;
+        transform: scale(1.16) translateY(-2px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .letter-tile-pop {
+      animation: tilePopIn 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Blinking Caret */
+    @keyframes caretPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    .caret-blink {
+      animation: caretPulse 0.95s ease-in-out infinite;
+    }
+
+    /* Wrong Answer Horizontal Card Shake */
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-8px); }
+      36% { transform: translateX(8px); }
+      54% { transform: translateX(-6px); }
+      72% { transform: translateX(6px); }
+      88% { transform: translateX(-3px); }
+    }
+
+    .animate-card-shake {
+      animation: cardShake 0.36s ease-in-out;
+    }
+
+    /* Correct Answer Card Flash & Bounce */
+    @keyframes answerSuccessPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-success-pop {
+      animation: answerSuccessPop 0.28s ease-out;
+    }
+
+    /* Arena Impact Jolt */
+    @keyframes arenaJoltLeft {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-5px, 2px); }
+      55% { transform: translate(3px, -1px); }
+    }
+
+    @keyframes arenaJoltRight {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(5px, 2px); }
+      55% { transform: translate(-3px, -1px); }
+    }
+
+    .jolt-left {
+      animation: arenaJoltLeft 0.28s ease-out;
+    }
+
+    .jolt-right {
+      animation: arenaJoltRight 0.28s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen lg:h-screen flex flex-col">
+
+  <!-- ==================== TOP SMARTBOARD CONTROL BAR ==================== -->
+  <header class="bg-white/95 backdrop-blur-xs border-b border-slate-200/90 shadow-xs z-30 shrink-0">
+    <div class="max-w-[1720px] mx-auto px-2.5 sm:px-4 py-1.5 flex flex-wrap items-center justify-between gap-2">
+
+      <!-- Left: Reset/Restart Button + Title -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btnResetMatch" type="button" title="Restart Match"
+          class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 border border-slate-300 flex items-center gap-1.5 shadow-2xs transition">
+          <span>↺</span>
+          <span>Reset</span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <h1 class="font-display font-bold text-base sm:text-xl tracking-wide text-blue-950 uppercase leading-none">
+            TUG OF WAR: <span class="text-blue-600">PAST PARTICIPLES</span>
+          </h1>
+          <span class="hidden xl:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
+            Grade 5
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Mode Selector, Verb Category Selector, Hints, Sound, Grammar Tips -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Mode Select -->
+        <label class="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-xl px-2 py-1 text-xs font-bold text-slate-700">
+          <span class="text-slate-400 hidden sm:inline">Mode:</span>
+          <select id="modeSelect" aria-label="Game Mode"
+            class="bg-transparent font-bold text-slate-800 focus:outline-none cursor-pointer">
+            <option value="tug5" selected>Tug to ±5</option>
+            <option value="tug7">Tug to ±7</option>
+            <option value="rush60">60s Rush</option>
+            <option value="rush90">90s Rush</option>
+          </select>
+        </label>
+
+        <!-- Verb Category Select -->
+        <label class="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-xl px-2 py-1 text-xs font-bold text-slate-700">
+          <span class="text-slate-400 hidden md:inline">Verbs:</span>
+          <select id="categorySelect" aria-label="Verb Category"
+            class="bg-transparent font-bold text-slate-800 focus:outline-none cursor-pointer max-w-[165px] sm:max-w-none truncate">
+            <option value="all" selected>All Grade 5 Verbs (76)</option>
+            <option value="irregular">Irregular Classics</option>
+            <option value="en_vowel">Tricky -EN / Vowel Change</option>
+            <option value="spelling_rules">Double Consonant &amp; -Y Rules</option>
+          </select>
+        </label>
+
+        <!-- Sentence Hint Toggle -->
+        <button id="btnHintToggle" type="button"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 transition flex items-center gap-1">
+          <span>💬</span>
+          <span id="hintToggleLabel" class="hidden sm:inline">Hints: On</span>
+        </button>
+
+        <!-- Physical Keyboard Target Toggle (for laptop play) -->
+        <button id="btnKbTarget" type="button" title="Choose which team receives physical keyboard typing"
+          class="hidden md:flex px-2.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition items-center gap-1">
+          <span>⌨️</span>
+          <span id="kbTargetLabel">Keys: Blue</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="btnSoundToggle" type="button" title="Toggle Sound Effects"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 transition flex items-center gap-1">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline">SFX</span>
+        </button>
+
+        <!-- Grammar Tips Modal Button -->
+        <button id="btnTipsModal" type="button"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-2xs transition flex items-center gap-1">
+          <span>💡</span>
+          <span class="hidden sm:inline">Grammar Tips</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN 3-COLUMN SMARTBOARD ARENA ==================== -->
+  <main class="flex-1 max-w-[1720px] w-full mx-auto p-2 sm:p-3 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3.5 items-stretch min-h-0">
+
+    <!-- ==================== LEFT COLUMN: BLUE TEAM ("TIGERS") ==================== -->
+    <section id="p1Card" aria-label="Blue Team Station"
+      class="lg:col-span-4 bg-white rounded-2xl shadow-md border-2 border-blue-200 flex flex-col justify-between overflow-hidden min-h-0">
+
+      <!-- Reference-Style Vibrant Blue Team Header Bar -->
+      <div class="bg-gradient-to-r from-blue-700 via-blue-600 to-blue-500 px-3 py-2 flex items-center justify-between gap-2 text-white shrink-0">
+        <div class="flex items-center gap-2 flex-1 min-w-0">
+          <span class="text-base leading-none">🐯</span>
+          <input id="p1NameInput" type="text" maxlength="14" value="Tigers" aria-label="Blue Team Name"
+            class="font-display font-bold text-base sm:text-lg text-white bg-white/15 hover:bg-white/25 focus:bg-white focus:text-blue-950 focus:outline-none rounded-lg px-2 py-0.5 w-full max-w-[155px] truncate transition" />
+          <span id="p1StreakPill"
+            class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-300 text-amber-950 shadow-2xs">
+            🔥 0
+          </span>
+        </div>
+
+        <!-- Circular Score Badge matching classroom screenshot -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="p1SkipBtn" type="button" title="Skip to a new verb"
+            class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white transition">
+            Skip ↻
+          </button>
+          <div id="p1HeaderScore"
+            class="w-8 h-8 rounded-full bg-white text-blue-700 font-display font-bold text-base flex items-center justify-center shadow-sm">
+            0
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt + Answer Box + Keypad Body -->
+      <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-2 min-h-0">
+
+        <!-- Verb Prompt Card -->
+        <div class="bg-blue-50/75 border border-blue-200/90 rounded-xl px-3 py-2 text-center relative">
+          <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-blue-600 mb-0.5">
+            <span>Spell Past Participle</span>
+            <span id="p1CategoryTag" class="px-1.5 py-0.2 rounded bg-white text-blue-700 border border-blue-200 text-[10px]">
+              Irregular
+            </span>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 my-0.5">
+            <span class="text-xs font-semibold text-slate-400 uppercase">Base:</span>
+            <span id="p1BaseVerb" class="font-display font-bold text-2xl sm:text-3xl text-blue-950 tracking-wide uppercase">
+              WRITE
+            </span>
+            <span class="text-blue-400 font-bold text-lg">&rarr;</span>
+            <span class="font-display font-bold text-xl text-blue-600">?</span>
+          </div>
+
+          <p id="p1HintText" class="text-xs sm:text-[13px] text-slate-600 font-medium leading-snug truncate">
+            "She has <span class="underline decoration-blue-500 font-bold text-blue-800">___</span> a great story."
+          </p>
+        </div>
+
+        <!-- Live Bouncy Letter Tiles Box -->
+        <div>
+          <div class="flex items-center justify-between px-1 mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Answer</span>
+            <span id="p1FeedbackMsg" class="text-xs font-extrabold text-blue-700 h-4 truncate"></span>
+          </div>
+
+          <div id="p1AnswerBox"
+            class="min-h-[46px] sm:min-h-[52px] px-2.5 py-1.5 rounded-xl border-2 border-blue-300 bg-slate-50/80 flex items-center justify-center flex-wrap gap-1 shadow-inner transition-colors">
+            <div id="p1TilesWrap" class="flex items-center justify-center flex-wrap gap-1"></div>
+            <span id="p1Placeholder" class="text-slate-400 text-xs sm:text-sm font-medium">Tap letters to spell...</span>
+          </div>
+        </div>
+
+        <!-- Simultaneous Multi-Touch QWERTY Keypad + Bottom Action Row -->
+        <div class="bg-slate-100/95 border border-slate-200/90 rounded-xl p-1.5 sm:p-2 space-y-1.5">
+          <div id="p1KeypadRows" class="space-y-1.5"></div>
+
+          <!-- Action Buttons Row (Red Backspace, Clear, Big Blue Check ✓) -->
+          <div class="grid grid-cols-12 gap-1.5 pt-0.5">
+            <button id="p1BackBtn" type="button" aria-label="Blue Team Backspace"
+              class="action-btn col-span-3 h-10 sm:h-11 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-base sm:text-lg flex items-center justify-center">
+              ⌫
+            </button>
+            <button id="p1ClearBtn" type="button" aria-label="Blue Team Clear"
+              class="action-btn col-span-3 h-10 sm:h-11 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center">
+              Clear
+            </button>
+            <button id="p1SubmitBtn" type="button" aria-label="Blue Team Submit Pull"
+              class="action-btn col-span-6 h-10 sm:h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-base sm:text-lg flex items-center justify-center gap-1.5">
+              <span>PULL!</span>
+              <span>✓</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== CENTER COLUMN: 60FPS CANVAS TUG-OF-WAR ARENA ==================== -->
+    <section id="arenaCard" aria-label="Tug of War Live Arena"
+      class="lg:col-span-4 bg-white rounded-2xl shadow-md border-2 border-slate-200/90 flex flex-col justify-between overflow-hidden min-h-[300px] lg:min-h-0">
+
+      <!-- Top Score & Timer Strip (Matching Classroom SmartBoard Reference) -->
+      <div class="bg-slate-100/90 border-b border-slate-200 px-3.5 py-2 grid grid-cols-3 items-center shrink-0">
+        <!-- Left Team Mini Score -->
+        <div class="text-left">
+          <div id="arenaP1Name" class="text-[11px] font-bold text-blue-700 truncate">Tigers</div>
+          <div id="arenaP1Score" class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-tight">0</div>
+        </div>
+
+        <!-- Center Clock / Mode Pill -->
+        <div class="text-center flex flex-col items-center">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white border border-slate-200 shadow-2xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span id="arenaTimerDisplay" class="font-mono font-extrabold text-xs sm:text-sm text-slate-800">
+              00:00
+            </span>
+          </div>
+          <span id="arenaGoalSubtext" class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mt-0.5">
+            Goal: ±5 Steps
+          </span>
+        </div>
+
+        <!-- Right Team Mini Score -->
+        <div class="text-right">
+          <div id="arenaP2Name" class="text-[11px] font-bold text-rose-600 truncate">Pandas</div>
+          <div id="arenaP2Score" class="font-display font-bold text-xl sm:text-2xl text-slate-900 leading-tight">0</div>
+        </div>
+      </div>
+
+      <!-- Tug-of-War Progress Meter -->
+      <div class="px-3.5 pt-2 pb-1 bg-white shrink-0">
+        <div class="relative h-3 bg-slate-200 rounded-full overflow-hidden border border-slate-300/80">
+          <!-- Left & Right Goal Zone Tints -->
+          <div class="absolute inset-y-0 left-0 w-1/6 bg-blue-200/60"></div>
+          <div class="absolute inset-y-0 right-0 w-1/6 bg-rose-200/60"></div>
+          <!-- Center Marker Line -->
+          <div class="absolute inset-y-0 left-1/2 w-0.5 bg-slate-500 -translate-x-1/2 z-10"></div>
+          <!-- Dynamic Tug Fill -->
+          <div id="tugMeterFill"
+            class="h-full transition-all duration-200 ease-out"
+            style="width: 50%; background: linear-gradient(90deg, #2563eb, #60a5fa);">
+          </div>
+          <!-- Ribbon Knob Indicator -->
+          <div id="tugMeterKnob"
+            class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-rose-600 border-2 border-white shadow transition-all duration-200 z-20"
+            style="left: 50%;">
+          </div>
+        </div>
+        <div class="flex justify-between text-[10px] font-extrabold uppercase tracking-wider mt-0.5">
+          <span class="text-blue-600">&larr; <span id="goalLeftLabel">Tigers</span> Win</span>
+          <span id="ropeNumericReadout" class="text-slate-500">Center (0)</span>
+          <span class="text-rose-600"><span id="goalRightLabel">Pandas</span> Win &rarr;</span>
+        </div>
+      </div>
+
+      <!-- 60FPS HTML5 Canvas Stage -->
+      <div id="canvasContainer" class="relative flex-1 w-full min-h-[220px] bg-white overflow-hidden">
+        <canvas id="tugCanvas" class="block w-full h-full"></canvas>
+      </div>
+
+      <!-- Bottom Live Play-by-Play Ticker -->
+      <div class="bg-slate-50 border-t border-slate-200 px-3 py-1.5 flex items-center justify-between gap-2 text-xs shrink-0">
+        <span id="liveTicker" class="font-semibold text-slate-600 truncate">
+          🏁 Race to spell the past participle and pull the rope!
+        </span>
+        <span id="poolCounter" class="text-[11px] font-bold text-slate-400 shrink-0">76 verbs</span>
+      </div>
+    </section>
+
+    <!-- ==================== RIGHT COLUMN: RED TEAM ("PANDAS") ==================== -->
+    <section id="p2Card" aria-label="Red Team Station"
+      class="lg:col-span-4 bg-white rounded-2xl shadow-md border-2 border-rose-200 flex flex-col justify-between overflow-hidden min-h-0">
+
+      <!-- Reference-Style Vibrant Red Team Header Bar -->
+      <div class="bg-gradient-to-r from-rose-600 via-red-600 to-orange-500 px-3 py-2 flex items-center justify-between gap-2 text-white shrink-0">
+        <div class="flex items-center gap-2 flex-1 min-w-0">
+          <span class="text-base leading-none">🐼</span>
+          <input id="p2NameInput" type="text" maxlength="14" value="Pandas" aria-label="Red Team Name"
+            class="font-display font-bold text-base sm:text-lg text-white bg-white/15 hover:bg-white/25 focus:bg-white focus:text-rose-950 focus:outline-none rounded-lg px-2 py-0.5 w-full max-w-[155px] truncate transition" />
+          <span id="p2StreakPill"
+            class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-300 text-amber-950 shadow-2xs">
+            🔥 0
+          </span>
+        </div>
+
+        <!-- Circular Score Badge -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="p2SkipBtn" type="button" title="Skip to a new verb"
+            class="px-2 py-1 rounded-lg text-[11px] font-bold bg-white/15 hover:bg-white/25 text-white transition">
+            Skip ↻
+          </button>
+          <div id="p2HeaderScore"
+            class="w-8 h-8 rounded-full bg-white text-rose-600 font-display font-bold text-base flex items-center justify-center shadow-sm">
+            0
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompt + Answer Box + Keypad Body -->
+      <div class="p-2.5 sm:p-3 flex-1 flex flex-col justify-between gap-2 min-h-0">
+
+        <!-- Verb Prompt Card -->
+        <div class="bg-rose-50/75 border border-rose-200/90 rounded-xl px-3 py-2 text-center relative">
+          <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-rose-600 mb-0.5">
+            <span>Spell Past Participle</span>
+            <span id="p2CategoryTag" class="px-1.5 py-0.2 rounded bg-white text-rose-700 border border-rose-200 text-[10px]">
+              Irregular
+            </span>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 my-0.5">
+            <span class="text-xs font-semibold text-slate-400 uppercase">Base:</span>
+            <span id="p2BaseVerb" class="font-display font-bold text-2xl sm:text-3xl text-rose-950 tracking-wide uppercase">
+              BROKEN
+            </span>
+            <span class="text-rose-400 font-bold text-lg">&rarr;</span>
+            <span class="font-display font-bold text-xl text-rose-600">?</span>
+          </div>
+
+          <p id="p2HintText" class="text-xs sm:text-[13px] text-slate-600 font-medium leading-snug truncate">
+            "Oh no! The vase has <span class="underline decoration-rose-500 font-bold text-rose-800">___</span>."
+          </p>
+        </div>
+
+        <!-- Live Bouncy Letter Tiles Box -->
+        <div>
+          <div class="flex items-center justify-between px-1 mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Answer</span>
+            <span id="p2FeedbackMsg" class="text-xs font-extrabold text-rose-700 h-4 truncate"></span>
+          </div>
+
+          <div id="p2AnswerBox"
+            class="min-h-[46px] sm:min-h-[52px] px-2.5 py-1.5 rounded-xl border-2 border-rose-300 bg-slate-50/80 flex items-center justify-center flex-wrap gap-1 shadow-inner transition-colors">
+            <div id="p2TilesWrap" class="flex items-center justify-center flex-wrap gap-1"></div>
+            <span id="p2Placeholder" class="text-slate-400 text-xs sm:text-sm font-medium">Tap letters to spell...</span>
+          </div>
+        </div>
+
+        <!-- Simultaneous Multi-Touch QWERTY Keypad + Bottom Action Row -->
+        <div class="bg-slate-100/95 border border-slate-200/90 rounded-xl p-1.5 sm:p-2 space-y-1.5">
+          <div id="p2KeypadRows" class="space-y-1.5"></div>
+
+          <!-- Action Buttons Row (Red Backspace, Clear, Big Blue/Red Check ✓) -->
+          <div class="grid grid-cols-12 gap-1.5 pt-0.5">
+            <button id="p2BackBtn" type="button" aria-label="Red Team Backspace"
+              class="action-btn col-span-3 h-10 sm:h-11 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-display font-bold text-base sm:text-lg flex items-center justify-center">
+              ⌫
+            </button>
+            <button id="p2ClearBtn" type="button" aria-label="Red Team Clear"
+              class="action-btn col-span-3 h-10 sm:h-11 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm flex items-center justify-center">
+              Clear
+            </button>
+            <button id="p2SubmitBtn" type="button" aria-label="Red Team Submit Pull"
+              class="action-btn col-span-6 h-10 sm:h-11 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-display font-bold text-base sm:text-lg flex items-center justify-center gap-1.5">
+              <span>PULL!</span>
+              <span>✓</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== GRAMMAR TIPS MODAL ==================== -->
+  <div id="tipsModal" class="fixed inset-0 z-50 hidden bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-slate-200">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+          💡 Grade 5 Past Participle Cheat Sheet
+        </h2>
+        <button id="closeTipsBtn" type="button" class="text-slate-400 hover:text-slate-700 font-bold text-2xl leading-none px-2">
+          &times;
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-slate-600 mb-3">
+        A <strong>past participle</strong> is the verb form used after <em>have, has, had</em> or <em>is/was</em> (e.g., <em>"She has <strong>written</strong> a letter"</em>).
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+          <div class="font-bold text-blue-900 mb-1">1. -EN &amp; -N Endings</div>
+          <div class="text-slate-700">write &rarr; <strong>written</strong><br/>speak &rarr; <strong>spoken</strong><br/>know &rarr; <strong>known</strong><br/>fly &rarr; <strong>flown</strong></div>
+        </div>
+        <div class="bg-purple-50 border border-purple-200 rounded-xl p-3">
+          <div class="font-bold text-purple-900 mb-1">2. I &rarr; A &rarr; U Pattern</div>
+          <div class="text-slate-700">begin &rarr; <strong>begun</strong><br/>sing &rarr; <strong>sung</strong><br/>swim &rarr; <strong>swum</strong><br/>drink &rarr; <strong>drunk</strong></div>
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+          <div class="font-bold text-amber-900 mb-1">3. -OUGHT / -AUGHT</div>
+          <div class="text-slate-700">buy &rarr; <strong>bought</strong><br/>bring &rarr; <strong>brought</strong><br/>catch &rarr; <strong>caught</strong><br/>teach &rarr; <strong>taught</strong></div>
+        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+          <div class="font-bold text-emerald-900 mb-1">4. Double &amp; -IED Rules</div>
+          <div class="text-slate-700">stop &rarr; <strong>stopped</strong><br/>plan &rarr; <strong>planned</strong><br/>study &rarr; <strong>studied</strong><br/>carry &rarr; <strong>carried</strong></div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <button id="gotItTipsBtn" type="button"
+          class="px-5 py-2.5 rounded-xl font-display font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">
+          Back to Tug-of-War!
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VICTORY / END OF MATCH BANNER OVERLAY ==================== -->
+  <div id="victoryModal" class="fixed inset-0 z-40 hidden pointer-events-none flex items-center justify-center p-4">
+    <div class="pointer-events-auto bg-white/95 backdrop-blur-md rounded-3xl max-w-md w-full p-5 sm:p-6 text-center shadow-2xl border-2 border-amber-300 mt-auto mb-4 sm:my-auto">
+      <div id="victoryEmoji" class="text-5xl mb-1">🏆</div>
+      <h2 id="victoryHeadline" class="font-display font-bold text-2xl sm:text-3xl text-slate-900">
+        Tigers Win!
+      </h2>
+      <p id="victorySubtext" class="text-xs sm:text-sm font-medium text-slate-600 mt-1">
+        Pulled the ribbon all the way across the goal line!
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 my-4 text-left">
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3">
+          <div id="statP1Name" class="font-display font-bold text-sm text-blue-900 truncate">Tigers</div>
+          <div class="font-display font-bold text-2xl text-blue-700"><span id="statP1Score">0</span> <span class="text-xs font-sans">spelled</span></div>
+          <div id="statP1Acc" class="text-[11px] font-semibold text-blue-800/80">Accuracy: 100%</div>
+        </div>
+        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3">
+          <div id="statP2Name" class="font-display font-bold text-sm text-rose-900 truncate">Pandas</div>
+          <div class="font-display font-bold text-2xl text-rose-600"><span id="statP2Score">0</span> <span class="text-xs font-sans">spelled</span></div>
+          <div id="statP2Acc" class="text-[11px] font-semibold text-rose-800/80">Accuracy: 100%</div>
+        </div>
+      </div>
+
+      <button id="btnPlayAgain" type="button"
+        class="action-btn w-full py-3 px-5 rounded-2xl font-display font-bold text-lg bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white shadow-md">
+        Play Rematch! 🎉
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. RICH GRADE 5 PAST PARTICIPLE WORD BANK (76 VERBS)
+    // =========================================================================
+    const VERB_BANK = [
+      // Tricky -EN / -N / Vowel Change Irregulars
+      { base: 'write', pp: 'written', cat: 'en_vowel', label: '-EN Rule', hint: 'She has ___ a creative story.' },
+      { base: 'speak', pp: 'spoken', cat: 'en_vowel', label: '-EN Rule', hint: 'He has ___ to the principal.' },
+      { base: 'break', pp: 'broken', cat: 'en_vowel', label: '-EN Rule', hint: 'Oh no! The window has ___.' },
+      { base: 'choose', pp: 'chosen', cat: 'en_vowel', label: '-EN Rule', hint: 'They have ___ their team captain.' },
+      { base: 'freeze', pp: 'frozen', cat: 'en_vowel', label: '-EN Rule', hint: 'The pond has ___ solid in winter.' },
+      { base: 'steal', pp: 'stolen', cat: 'en_vowel', label: '-EN Rule', hint: 'The pirate has ___ the treasure map!' },
+      { base: 'drive', pp: 'driven', cat: 'en_vowel', label: '-EN Rule', hint: 'Mom has ___ us to soccer practice.' },
+      { base: 'ride', pp: 'ridden', cat: 'en_vowel', label: '-EN Rule', hint: 'Have you ever ___ a camel?' },
+      { base: 'rise', pp: 'risen', cat: 'en_vowel', label: '-EN Rule', hint: 'The sun has ___ above the hills.' },
+      { base: 'give', pp: 'given', cat: 'en_vowel', label: '-EN Rule', hint: 'Our teacher has ___ us a clue.' },
+      { base: 'take', pp: 'taken', cat: 'en_vowel', label: '-EN Rule', hint: 'Who has ___ the last cookie?' },
+      { base: 'shake', pp: 'shaken', cat: 'en_vowel', label: '-EN Rule', hint: 'They have ___ hands after the match.' },
+      { base: 'eat', pp: 'eaten', cat: 'en_vowel', label: '-EN Rule', hint: 'We have already ___ our lunch.' },
+      { base: 'fall', pp: 'fallen', cat: 'en_vowel', label: '-EN Rule', hint: 'Colorful leaves have ___ on the grass.' },
+      { base: 'forget', pp: 'forgotten', cat: 'en_vowel', label: '-EN Rule', hint: 'I have ___ my locker combination!' },
+      { base: 'hide', pp: 'hidden', cat: 'en_vowel', label: '-EN Rule', hint: 'The puppy has ___ behind the sofa.' },
+      { base: 'bite', pp: 'bitten', cat: 'en_vowel', label: '-EN Rule', hint: 'A bug has ___ my ankle.' },
+      { base: 'blow', pp: 'blown', cat: 'en_vowel', label: '-OWN Rule', hint: 'She has ___ out all the candles.' },
+      { base: 'grow', pp: 'grown', cat: 'en_vowel', label: '-OWN Rule', hint: 'The bean plant has ___ ten centimeters!' },
+      { base: 'know', pp: 'known', cat: 'en_vowel', label: '-OWN Rule', hint: 'I have ___ my best friend for years.' },
+      { base: 'throw', pp: 'thrown', cat: 'en_vowel', label: '-OWN Rule', hint: 'He has ___ a strike to home plate!' },
+      { base: 'fly', pp: 'flown', cat: 'en_vowel', label: '-OWN Rule', hint: 'Geese have ___ south for the winter.' },
+      { base: 'draw', pp: 'drawn', cat: 'en_vowel', label: '-AWN Rule', hint: 'She has ___ a comic strip.' },
+      { base: 'show', pp: 'shown', cat: 'en_vowel', label: '-OWN Rule', hint: 'The guide has ___ us the fossils.' },
+      { base: 'wear', pp: 'worn', cat: 'en_vowel', label: '-ORN Rule', hint: 'He has ___ his lucky jersey.' },
+      { base: 'tear', pp: 'torn', cat: 'en_vowel', label: '-ORN Rule', hint: 'The old map was ___ at the corner.' },
+      { base: 'swear', pp: 'sworn', cat: 'en_vowel', label: '-ORN Rule', hint: 'The knight has ___ to protect the castle.' },
+      { base: 'begin', pp: 'begun', cat: 'en_vowel', label: 'I-A-U Vowel', hint: 'The concert has just ___!' },
+      { base: 'sing', pp: 'sung', cat: 'en_vowel', label: 'I-A-U Vowel', hint: 'The choir has ___ three songs.' },
+      { base: 'swim', pp: 'swum', cat: 'en_vowel', label: 'I-A-U Vowel', hint: 'She has ___ four laps in the pool.' },
+      { base: 'ring', pp: 'rung', cat: 'en_vowel', label: 'I-A-U Vowel', hint: 'The morning bell has already ___.' },
+      { base: 'drink', pp: 'drunk', cat: 'en_vowel', label: 'I-A-U Vowel', hint: 'He has ___ all his orange juice.' },
+      { base: 'shrink', pp: 'shrunk', cat: 'en_vowel', label: 'I-A-U Vowel', hint: 'My wool sweater has ___ in the wash!' },
+      { base: 'sink', pp: 'sunk', cat: 'en_vowel', label: 'I-A-U Vowel', hint: 'The toy boat has ___ to the bottom.' },
+
+      // Irregular Classics
+      { base: 'go', pp: 'gone', cat: 'irregular', label: 'Irregular', hint: 'They have ___ to the science lab.' },
+      { base: 'see', pp: 'seen', cat: 'irregular', label: 'Irregular', hint: 'Have you ___ that new movie?' },
+      { base: 'do', pp: 'done', cat: 'irregular', label: 'Irregular', hint: 'We have ___ our best work today.' },
+      { base: 'be', pp: 'been', cat: 'irregular', label: 'Irregular', hint: 'Have you ever ___ to Tokyo?' },
+      { base: 'catch', pp: 'caught', cat: 'irregular', label: '-AUGHT', hint: 'The outfielder has ___ the fly ball!' },
+      { base: 'teach', pp: 'taught', cat: 'irregular', label: '-AUGHT', hint: 'Ms. Wong has ___ us decimals.' },
+      { base: 'buy', pp: 'bought', cat: 'irregular', label: '-OUGHT', hint: 'Dad has ___ tickets for the train.' },
+      { base: 'bring', pp: 'brought', cat: 'irregular', label: '-OUGHT', hint: 'Everyone has ___ a lunchbox.' },
+      { base: 'think', pp: 'thought', cat: 'irregular', label: '-OUGHT', hint: 'I have ___ carefully about my answer.' },
+      { base: 'fight', pp: 'fought', cat: 'irregular', label: '-OUGHT', hint: 'The heroes have ___ the dragon.' },
+      { base: 'build', pp: 'built', cat: 'irregular', label: 'Irregular', hint: 'Beavers have ___ a dam across the creek.' },
+      { base: 'send', pp: 'sent', cat: 'irregular', label: 'Irregular', hint: 'Grandma has ___ a birthday card.' },
+      { base: 'spend', pp: 'spent', cat: 'irregular', label: 'Irregular', hint: 'We have ___ all afternoon practicing.' },
+      { base: 'lend', pp: 'lent', cat: 'irregular', label: 'Irregular', hint: 'Leo has ___ me his ruler.' },
+      { base: 'mean', pp: 'meant', cat: 'irregular', label: 'Irregular', hint: 'I had ___ to call you earlier.' },
+      { base: 'keep', pp: 'kept', cat: 'irregular', label: 'Irregular', hint: 'She has ___ a nature journal all year.' },
+      { base: 'sleep', pp: 'slept', cat: 'irregular', label: 'Irregular', hint: 'The cat has ___ on the sunny windowsill.' },
+      { base: 'sweep', pp: 'swept', cat: 'irregular', label: 'Irregular', hint: 'He has ___ the classroom floor.' },
+      { base: 'feel', pp: 'felt', cat: 'irregular', label: 'Irregular', hint: 'She has ___ super proud of her project.' },
+      { base: 'leave', pp: 'left', cat: 'irregular', label: 'Irregular', hint: 'The school bus has just ___.' },
+      { base: 'lose', pp: 'lost', cat: 'irregular', label: 'Irregular', hint: 'Oh no, I have ___ my eraser!' },
+      { base: 'find', pp: 'found', cat: 'irregular', label: 'Irregular', hint: 'Eureka! They have ___ the solution.' },
+      { base: 'hear', pp: 'heard', cat: 'irregular', label: 'Irregular', hint: 'Have you ___ the good news?' },
+      { base: 'make', pp: 'made', cat: 'irregular', label: 'Irregular', hint: 'We have ___ paper airplanes.' },
+      { base: 'pay', pp: 'paid', cat: 'irregular', label: 'Irregular', hint: 'She has ___ for the books.' },
+      { base: 'say', pp: 'said', cat: 'irregular', label: 'Irregular', hint: 'He has ___ thank you to the coach.' },
+      { base: 'stand', pp: 'stood', cat: 'irregular', label: 'Irregular', hint: 'The guard has ___ at the gate.' },
+      { base: 'understand', pp: 'understood', cat: 'irregular', label: 'Irregular', hint: 'Everyone has ___ the instructions.' },
+      { base: 'win', pp: 'won', cat: 'irregular', label: 'Irregular', hint: 'Our team has ___ the championship!' },
+      { base: 'hold', pp: 'held', cat: 'irregular', label: 'Irregular', hint: 'She has ___ the trophy high!' },
+      { base: 'tell', pp: 'told', cat: 'irregular', label: 'Irregular', hint: 'Grandpa has ___ us an adventure tale.' },
+      { base: 'sell', pp: 'sold', cat: 'irregular', label: 'Irregular', hint: 'The bakery has ___ every muffin.' },
+
+      // Double Consonant & -Y to -IED Spelling Rules
+      { base: 'stop', pp: 'stopped', cat: 'spelling_rules', label: 'Double P', hint: 'The rain has finally ___.' },
+      { base: 'plan', pp: 'planned', cat: 'spelling_rules', label: 'Double N', hint: 'Our class has ___ a field trip.' },
+      { base: 'drop', pp: 'dropped', cat: 'spelling_rules', label: 'Double P', hint: 'He has ___ his backpack by the door.' },
+      { base: 'grab', pp: 'grabbed', cat: 'spelling_rules', label: 'Double B', hint: 'She has ___ an umbrella.' },
+      { base: 'slip', pp: 'slipped', cat: 'spelling_rules', label: 'Double P', hint: 'Careful! Someone has ___ on the ice.' },
+      { base: 'study', pp: 'studied', cat: 'spelling_rules', label: 'Y → IED', hint: 'We have ___ Grade 5 grammar!' },
+      { base: 'carry', pp: 'carried', cat: 'spelling_rules', label: 'Y → IED', hint: 'Ants have ___ crumbs to their nest.' },
+      { base: 'worry', pp: 'worried', cat: 'spelling_rules', label: 'Y → IED', hint: 'Mom had ___ before we called.' },
+      { base: 'hurry', pp: 'hurried', cat: 'spelling_rules', label: 'Y → IED', hint: 'They have ___ to catch the ferry.' },
+      { base: 'try', pp: 'tried', cat: 'spelling_rules', label: 'Y → IED', hint: 'I have ___ a new strategy!' },
+      { base: 'reply', pp: 'replied', cat: 'spelling_rules', label: 'Y → IED', hint: 'She has ___ to the invitation.' }
+    ];
+
+    // =========================================================================
+    // 2. SYNTHESIZED WEB AUDIO SOUND ENGINE (HEAVES, CHEERS, POPS, FANFARE)
+    // =========================================================================
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function getCtx() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, dur, type = 'sine', delay = 0, vol = 0.12, slideTo = null) {
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const g = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, t0 + dur);
+        }
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start(t0);
+        osc.stop(t0 + dur + 0.02);
+      }
+
+      function noiseBurst(dur = 0.18, delay = 0, vol = 0.08, bandpassFreq = 900) {
+        const c = getCtx();
+        if (!c) return;
+        const t0 = c.currentTime + delay;
+        const bufferSize = Math.floor(c.sampleRate * dur);
+        const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        const src = c.createBufferSource();
+        src.buffer = buffer;
+
+        const filter = c.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(bandpassFreq, t0);
+        filter.Q.value = 1.4;
+
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+
+        src.connect(filter);
+        filter.connect(g);
+        g.connect(c.destination);
+        src.start(t0);
+      }
+
+      return {
+        isEnabled: () => enabled,
+        setEnabled: (v) => { enabled = v; },
+        keyPop(isRightSide = false) {
+          tone(isRightSide ? 620 : 540, 0.045, 'triangle', 0, 0.07, isRightSide ? 760 : 660);
+        },
+        backspace() {
+          tone(360, 0.05, 'sine', 0, 0.06, 240);
+        },
+        heavePull() {
+          // Low rope thud + bright rising chime + subtle whoosh/cheer burst
+          tone(135, 0.16, 'triangle', 0, 0.18, 72);
+          noiseBurst(0.16, 0.02, 0.07, 650);
+          tone(523.25, 0.10, 'triangle', 0.03, 0.13);
+          tone(659.25, 0.10, 'triangle', 0.10, 0.13);
+          tone(783.99, 0.18, 'triangle', 0.17, 0.15);
+          tone(1046.5, 0.22, 'sine', 0.24, 0.11);
+        },
+        wrongBuzz() {
+          tone(195, 0.12, 'sawtooth', 0, 0.09, 155);
+          tone(150, 0.16, 'sawtooth', 0.10, 0.09, 125);
+        },
+        tick() {
+          tone(880, 0.04, 'sine', 0, 0.05);
+        },
+        victoryFanfare() {
+          const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          const delays = [0, 0.10, 0.20, 0.32, 0.48, 0.60];
+          const durs = [0.11, 0.11, 0.12, 0.18, 0.12, 0.42];
+          notes.forEach((n, i) => tone(n, durs[i], 'triangle', delays[i], 0.16));
+          noiseBurst(0.45, 0.32, 0.09, 1200);
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 3. GAME STATE & CONFIGURATION
+    // =========================================================================
+    const gameState = {
+      mode: 'tug5',          // 'tug5' | 'tug7' | 'rush60' | 'rush90'
+      category: 'all',       // 'all' | 'irregular' | 'en_vowel' | 'spelling_rules'
+      showHints: true,
+      kbTarget: 1,           // 1 = Blue Team, 2 = Red Team for physical keyboard
+      maxSteps: 5,
+      ropeStep: 0,           // Negative = Blue winning, Positive = Red winning
+      elapsedSec: 0,
+      remainingSec: 60,
+      clockTimer: null,
+      isOver: false,
+      winner: 0,             // 0 = none/draw, 1 = Blue, 2 = Red
+      activePool: [],
+      p1: createTeamState('Tigers'),
+      p2: createTeamState('Pandas')
+    };
+
+    function createTeamState(name) {
+      return {
+        name,
+        score: 0,
+        streak: 0,
+        attempts: 0,
+        typed: '',
+        lastTypedLen: 0,
+        verb: null,
+        deck: []
+      };
+    }
+
+    function buildFilteredPool() {
+      if (gameState.category === 'all') return [...VERB_BANK];
+      return VERB_BANK.filter(v => v.cat === gameState.category);
+    }
+
+    function nextVerbForTeam(team) {
+      if (team.deck.length === 0) {
+        const fresh = [...gameState.activePool];
+        for (let i = fresh.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [fresh[i], fresh[j]] = [fresh[j], fresh[i]];
+        }
+        if (team.verb && fresh.length > 1 && fresh[fresh.length - 1].base === team.verb.base) {
+          [fresh[fresh.length - 1], fresh[0]] = [fresh[0], fresh[fresh.length - 1]];
+        }
+        team.deck = fresh;
+      }
+      team.verb = team.deck.pop();
+      team.typed = '';
+      team.lastTypedLen = 0;
+    }
+
+    // =========================================================================
+    // 4. 60FPS CANVAS TUG-OF-WAR PHYSICS & CARTOON ANIMATION ENGINE
+    // =========================================================================
+    const ArenaAnim = (() => {
+      const canvas = document.getElementById('tugCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = 600;
+      let height = 340;
+      let dpr = 1;
+
+      // Spring-damped rope coordinate (-1.0 = Blue Goal, +1.0 = Red Goal)
+      let normRope = 0;
+      let normRopeVel = 0;
+      let targetNormRope = 0;
+
+      // Pendulum physics for the red center flag/ribbon
+      let ribbonAngle = 0;
+      let ribbonAngVel = 0;
+
+      // Action states & timers
+      let pullBurstSide = 0;      // 1 = Blue just yanked, 2 = Red just yanked
+      let pullBurstTimer = 0;     // counts down in seconds
+      let ropeWaveTimer = 0;      // shockwave traveling down rope
+
+      // Particles: dust puffs, sweat drops, speed lines, floating texts, confetti, skid marks
+      const dustParticles = [];
+      const sweatDrops = [];
+      const speedLines = [];
+      const floatingTexts = [];
+      const confetti = [];
+      const skidMarks = [];
+
+      let lastFrameTime = performance.now();
+      let animTime = 0;
+      let idleDustCooldown = 0;
+
+      function resizeCanvas() {
+        const container = document.getElementById('canvasContainer');
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(300, rect.width);
+        height = Math.max(210, rect.height);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function setTargetFraction(frac) {
+        targetNormRope = Math.max(-1, Math.min(1, frac));
+      }
+
+      function resetVisuals() {
+        normRope = 0;
+        normRopeVel = 0;
+        targetNormRope = 0;
+        ribbonAngle = 0;
+        ribbonAngVel = 0;
+        pullBurstSide = 0;
+        pullBurstTimer = 0;
+        ropeWaveTimer = 0;
+        dustParticles.length = 0;
+        sweatDrops.length = 0;
+        speedLines.length = 0;
+        floatingTexts.length = 0;
+        confetti.length = 0;
+        skidMarks.length = 0;
+      }
+
+      function triggerHeave(side, wordSpelled, streak) {
+        pullBurstSide = side;
+        pullBurstTimer = 0.68;
+        ropeWaveTimer = 0.55;
+
+        // Impulse kick on rope velocity for extra juicy yank
+        normRopeVel += (side === 1 ? -1.45 : 1.45);
+
+        const groundY = height * 0.77;
+        const ropeOffsetPx = normRope * (width * 0.27);
+        const centerX = width * 0.5 + ropeOffsetPx;
+
+        // Spawn dust clouds under both teams' shoes + skid marks under the dragged team!
+        const footPositions = [
+          centerX - 66, centerX - 118,
+          centerX + 66, centerX + 118
+        ];
+        footPositions.forEach((fx, idx) => {
+          const isDraggedTeam = (side === 1 && idx >= 2) || (side === 2 && idx < 2);
+          const count = isDraggedTeam ? 9 : 5;
+          for (let i = 0; i < count; i++) {
+            dustParticles.push({
+              x: fx + (Math.random() - 0.5) * 22,
+              y: groundY - 2 + (Math.random() - 0.5) * 6,
+              vx: (side === 1 ? -1 : 1) * (25 + Math.random() * 65) + (Math.random() - 0.5) * 30,
+              vy: -18 - Math.random() * 38,
+              r: 6 + Math.random() * 9,
+              life: 0.45 + Math.random() * 0.3,
+              maxLife: 0.75,
+              color: isDraggedTeam ? '#e2e8f0' : '#f1f5f9'
+            });
+          }
+          if (isDraggedTeam) {
+            skidMarks.push({
+              x: fx,
+              y: groundY + 1,
+              len: (side === 1 ? -24 : 24),
+              alpha: 0.45
+            });
+          }
+        });
+
+        // Spawn comic action speed lines behind the pulling team
+        for (let i = 0; i < 8; i++) {
+          const baseSideX = side === 1 ? centerX - 145 : centerX + 145;
+          speedLines.push({
+            x: baseSideX + (Math.random() - 0.5) * 35,
+            y: groundY - 85 + Math.random() * 65,
+            len: 24 + Math.random() * 28,
+            dir: side === 1 ? -1 : 1,
+            life: 0.32 + Math.random() * 0.15,
+            maxLife: 0.45,
+            color: side === 1 ? '#3b82f6' : '#f43f5e'
+          });
+        }
+
+        // Spawn rising floating callout text
+        const label = streak >= 3 ? `STREAK x${streak}! 🔥` : `+1 PULL! (${wordSpelled.toUpperCase()})`;
+        floatingTexts.push({
+          text: label,
+          x: side === 1 ? Math.max(85, centerX - 85) : Math.min(width - 85, centerX + 85),
+          y: groundY - 108,
+          vy: -48,
+          life: 1.05,
+          maxLife: 1.05,
+          color: side === 1 ? '#1d4ed8' : '#e11d48'
+        });
+      }
+
+      function triggerVictoryExplosion(winnerSide) {
+        const groundY = height * 0.77;
+        const ropeOffsetPx = normRope * (width * 0.27);
+        const centerX = width * 0.5 + ropeOffsetPx;
+
+        // Big tumble dust puff on losing side
+        if (winnerSide === 1 || winnerSide === 2) {
+          const loserCenterX = winnerSide === 1 ? centerX + 90 : centerX - 90;
+          for (let i = 0; i < 22; i++) {
+            dustParticles.push({
+              x: loserCenterX + (Math.random() - 0.5) * 65,
+              y: groundY - 8 + (Math.random() - 0.5) * 16,
+              vx: (Math.random() - 0.5) * 120,
+              vy: -25 - Math.random() * 75,
+              r: 9 + Math.random() * 14,
+              life: 0.7 + Math.random() * 0.5,
+              maxLife: 1.2,
+              color: '#cbd5e1'
+            });
+          }
+        }
+
+        // Multi-colored Confetti Cannons from left & right!
+        const palette = ['#2563eb', '#f43f5e', '#facc15', '#10b981', '#a855f7', '#fb923c'];
+        for (let i = 0; i < 95; i++) {
+          const fromLeft = i % 2 === 0;
+          confetti.push({
+            x: fromLeft ? 20 : width - 20,
+            y: height * 0.65,
+            vx: (fromLeft ? 1 : -1) * (110 + Math.random() * 240),
+            vy: -190 - Math.random() * 220,
+            w: 6 + Math.random() * 6,
+            h: 4 + Math.random() * 5,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 12,
+            color: palette[i % palette.length],
+            life: 2.8 + Math.random() * 1.5
+          });
+        }
+      }
+
+      // Main 60fps Update Step
+      function update(dt) {
+        animTime += dt;
+
+        // 1. Spring-damper physics for rope position
+        const prevVel = normRopeVel;
+        const stiffness = 26;
+        const damping = 7.2;
+        const force = (targetNormRope - normRope) * stiffness - normRopeVel * damping;
+        normRopeVel += force * dt;
+        normRope += normRopeVel * dt;
+
+        // Add subtle rhythmic continuous tug-of-war heave oscillation when match is active
+        let heaveOsc = 0;
+        if (!gameState.isOver) {
+          heaveOsc = Math.sin(animTime * 5.6) * 0.012;
+        }
+
+        // 2. Pendulum physics on the center red marker ribbon
+        const ropeAccel = (normRopeVel - prevVel) / Math.max(0.001, dt);
+        const gravityTorque = -28 * Math.sin(ribbonAngle);
+        const dampingTorque = -4.8 * ribbonAngVel;
+        ribbonAngVel += (-ropeAccel * 0.22 + gravityTorque + dampingTorque) * dt;
+        ribbonAngle += ribbonAngVel * dt;
+        ribbonAngle = Math.max(-1.05, Math.min(1.05, ribbonAngle));
+
+        // 3. Timers
+        if (pullBurstTimer > 0) pullBurstTimer = Math.max(0, pullBurstTimer - dt);
+        if (ropeWaveTimer > 0) ropeWaveTimer = Math.max(0, ropeWaveTimer - dt);
+
+        // 4. Continuous subtle heel dust & danger sweat drops while playing
+        if (!gameState.isOver) {
+          idleDustCooldown -= dt;
+          if (idleDustCooldown <= 0) {
+            idleDustCooldown = 0.26;
+            const groundY = height * 0.77;
+            const centerX = width * 0.5 + (normRope + heaveOsc) * (width * 0.27);
+            const pickOffset = [-115, -65, 65, 115][Math.floor(Math.random() * 4)];
+            dustParticles.push({
+              x: centerX + pickOffset + (Math.random() - 0.5) * 10,
+              y: groundY - 1,
+              vx: (pickOffset < 0 ? -18 : 18) + (Math.random() - 0.5) * 12,
+              vy: -10 - Math.random() * 14,
+              r: 3.5 + Math.random() * 4,
+              life: 0.35,
+              maxLife: 0.35,
+              color: '#e2e8f0'
+            });
+
+            // Sweat drops if a team is in danger (|normRope| >= 0.55)
+            if (normRope >= 0.55) {
+              // Blue is being dragged toward center/loss!
+              sweatDrops.push({
+                x: centerX - 68 + (Math.random() > 0.5 ? -48 : 0),
+                y: groundY - 82,
+                vx: -22 - Math.random() * 20,
+                vy: -42 - Math.random() * 20,
+                life: 0.5
+              });
+            } else if (normRope <= -0.55) {
+              // Red is being dragged toward center/loss!
+              sweatDrops.push({
+                x: centerX + 68 + (Math.random() > 0.5 ? 48 : 0),
+                y: groundY - 82,
+                vx: 22 + Math.random() * 20,
+                vy: -42 - Math.random() * 20,
+                life: 0.5
+              });
+            }
+          }
+        }
+
+        // 5. Update particle arrays
+        for (let i = dustParticles.length - 1; i >= 0; i--) {
+          const p = dustParticles[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 42 * dt;
+          p.r += 8 * dt;
+          p.life -= dt;
+          if (p.life <= 0) dustParticles.splice(i, 1);
+        }
+
+        for (let i = sweatDrops.length - 1; i >= 0; i--) {
+          const s = sweatDrops[i];
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vy += 170 * dt;
+          s.life -= dt;
+          if (s.life <= 0) sweatDrops.splice(i, 1);
+        }
+
+        for (let i = speedLines.length - 1; i >= 0; i--) {
+          const l = speedLines[i];
+          l.x += l.dir * 130 * dt;
+          l.life -= dt;
+          if (l.life <= 0) speedLines.splice(i, 1);
+        }
+
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.y += ft.vy * dt;
+          ft.vy *= 0.96;
+          ft.life -= dt;
+          if (ft.life <= 0) floatingTexts.splice(i, 1);
+        }
+
+        for (let i = skidMarks.length - 1; i >= 0; i--) {
+          skidMarks[i].alpha -= 0.22 * dt;
+          if (skidMarks[i].alpha <= 0) skidMarks.splice(i, 1);
+        }
+
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const c = confetti[i];
+          c.x += c.vx * dt;
+          c.y += c.vy * dt;
+          c.vx *= 0.985;
+          c.vy += 320 * dt;
+          c.rot += c.vRot * dt;
+          c.life -= dt;
+          if (c.life <= 0 || c.y > height + 30) confetti.splice(i, 1);
+        }
+      }
+
+      // Draw a single expressive cartoon tug-of-war kid!
+      function drawPullerCharacter(opts) {
+        const {
+          anchorX,
+          groundY,
+          facing,       // +1 = Blue team (left side, facing right, leaning left); -1 = Red team (right side, facing left, leaning right)
+          team,         // 1 = Blue, 2 = Red
+          phaseOffset,
+          ropeY,
+          mood          // 'strain' | 'pullWin' | 'stumble' | 'celebrate' | 'tumble'
+        } = opts;
+
+        ctx.save();
+
+        const jerseyMain = team === 1 ? '#0b65e5' : '#ea2a1f';
+        const jerseyPattern = team === 1 ? '#60a5fa' : '#fde047';
+        const pantsColor = '#1e293b';
+        const shoeColor = team === 1 ? '#1d4ed8' : '#b91c1c';
+        const skinColor = '#fdba74';
+        const hairColor = phaseOffset > 0 ? '#451a03' : '#1e293b';
+
+        // === CASE A: LOSING TEAM TUMBLED ON THE FLOOR ===
+        if (mood === 'tumble') {
+          const bounceSettle = Math.abs(Math.sin(animTime * 3 + phaseOffset)) * 2;
+          ctx.translate(anchorX, groundY - 12 - bounceSettle);
+          ctx.rotate(facing * 1.15);
+
+          // Legs splayed in air
+          ctx.strokeStyle = pantsColor;
+          ctx.lineWidth = 9;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(0, 6);
+          ctx.lineTo(facing * 20, -14);
+          ctx.moveTo(-4, 8);
+          ctx.lineTo(facing * 14, 18);
+          ctx.stroke();
+
+          // Rounded sweater torso
+          ctx.fillStyle = jerseyMain;
+          roundRect(ctx, -14, -22, 26, 30, 9);
+          ctx.fill();
+
+          // Head + Dizzy orbiting stars
+          ctx.fillStyle = skinColor;
+          ctx.beginPath();
+          ctx.arc(-2, -33, 12, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Hair cap
+          ctx.fillStyle = hairColor;
+          ctx.beginPath();
+          ctx.arc(-2, -36, 12, Math.PI, Math.PI * 2);
+          ctx.fill();
+
+          // Swirly X eyes
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 1.8;
+          const eyeX = facing * 3 - 2;
+          ctx.beginPath();
+          ctx.moveTo(eyeX - 2.5, -35); ctx.lineTo(eyeX + 2.5, -30);
+          ctx.moveTo(eyeX + 2.5, -35); ctx.lineTo(eyeX - 2.5, -30);
+          ctx.stroke();
+
+          ctx.restore();
+
+          // Orbiting dizzy stars above tumbled character
+          for (let s = 0; s < 3; s++) {
+            const ang = animTime * 4.5 + (s * Math.PI * 2) / 3 + phaseOffset;
+            const sx = anchorX + Math.cos(ang) * 18;
+            const sy = groundY - 46 + Math.sin(ang) * 6;
+            drawMiniStar(sx, sy, 4.5, '#facc15');
+          }
+          return;
+        }
+
+        // === CASE B: WINNING TEAM JUMPING & CELEBRATING ===
+        if (mood === 'celebrate') {
+          const jumpPhase = Math.max(0, Math.sin(animTime * 8.5 + phaseOffset));
+          const jumpY = jumpPhase * 26;
+          const hipX = anchorX;
+          const hipY = groundY - 34 - jumpY;
+
+          // Legs jumping
+          ctx.strokeStyle = pantsColor;
+          ctx.lineWidth = 9;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(hipX - 5, hipY);
+          ctx.lineTo(hipX - 12, groundY - jumpY * 0.7);
+          ctx.moveTo(hipX + 5, hipY);
+          ctx.lineTo(hipX + 12, groundY - jumpY * 0.7);
+          ctx.stroke();
+
+          // Shoes
+          ctx.fillStyle = shoeColor;
+          ctx.beginPath();
+          ctx.ellipse(hipX - 13, groundY - jumpY * 0.7, 7, 4, 0, 0, Math.PI * 2);
+          ctx.ellipse(hipX + 13, groundY - jumpY * 0.7, 7, 4, 0, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Torso upright
+          ctx.fillStyle = jerseyMain;
+          roundRect(ctx, hipX - 13, hipY - 32, 26, 34, 9);
+          ctx.fill();
+          drawSweaterDots(hipX, hipY - 16, jerseyPattern);
+
+          // Arms waving high in V!
+          const wave = Math.sin(animTime * 14 + phaseOffset) * 6;
+          ctx.strokeStyle = jerseyMain;
+          ctx.lineWidth = 7.5;
+          ctx.beginPath();
+          ctx.moveTo(hipX - 10, hipY - 26);
+          ctx.lineTo(hipX - 22 + wave, hipY - 52);
+          ctx.moveTo(hipX + 10, hipY - 26);
+          ctx.lineTo(hipX + 22 + wave, hipY - 52);
+          ctx.stroke();
+
+          // Head & big happy grin
+          const headY = hipY - 45;
+          drawCharacterHead(hipX, headY, facing, skinColor, hairColor, 'happy');
+          ctx.restore();
+          return;
+        }
+
+        // === CASE C: ACTIVE 60FPS CONTINUOUS HEAVING / PULLING / STUMBLING ===
+        const cycle = animTime * 6.2 + phaseOffset;
+        const heaveWave = Math.sin(cycle); // -1 to +1 rhythmic tug!
+        const legPump = Math.cos(cycle * 2) * 2.5;
+
+        // Lean angle: Blue leans left (-angle), Red leans right (+angle)
+        let leanAngle = -facing * (0.36 + heaveWave * 0.08);
+        if (mood === 'pullWin') {
+          leanAngle = -facing * 0.56; // Deep power heave lean!
+        } else if (mood === 'stumble') {
+          leanAngle = facing * 0.14;  // Pulled forward off-balance!
+        }
+
+        const hipX = anchorX + Math.sin(leanAngle) * 14;
+        const hipY = groundY - 33 + Math.abs(heaveWave) * 3.5;
+
+        // Back leg & Front braced leg
+        const frontFootX = anchorX + facing * 19;
+        const backFootX = anchorX - facing * (14 + heaveWave * 3);
+
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Back Leg
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 9;
+        ctx.beginPath();
+        ctx.moveTo(hipX - facing * 3, hipY);
+        ctx.quadraticCurveTo(
+          (hipX + backFootX) * 0.5 - facing * 3,
+          (hipY + groundY) * 0.5 + legPump,
+          backFootX,
+          groundY - 3
+        );
+        ctx.stroke();
+
+        // Front Braced Leg
+        ctx.strokeStyle = pantsColor;
+        ctx.lineWidth = 9.5;
+        ctx.beginPath();
+        ctx.moveTo(hipX + facing * 3, hipY);
+        ctx.quadraticCurveTo(
+          (hipX + frontFootX) * 0.5 + facing * 5,
+          (hipY + groundY) * 0.5 - 4 - legPump,
+          frontFootX,
+          groundY - 3
+        );
+        ctx.stroke();
+
+        // Sneakers digging into floor
+        ctx.fillStyle = shoeColor;
+        ctx.beginPath();
+        ctx.ellipse(backFootX, groundY - 2, 8, 4.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(frontFootX + facing * 2, groundY - 2.5, 8.5, 4.5, -facing * 0.22, 0, Math.PI * 2);
+        ctx.fill();
+        // White shoe soles
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(frontFootX - 5, groundY + 1);
+        ctx.lineTo(frontFootX + 7, groundY - 1);
+        ctx.stroke();
+
+        // Torso rotated by leanAngle
+        const shoulderX = hipX + Math.sin(leanAngle) * 30;
+        const shoulderY = hipY - Math.cos(leanAngle) * 30;
+
+        ctx.save();
+        ctx.translate(hipX, hipY);
+        ctx.rotate(leanAngle);
+        ctx.fillStyle = jerseyMain;
+        roundRect(ctx, -12.5, -33, 25, 35, 9);
+        ctx.fill();
+        drawSweaterDots(0, -17, jerseyPattern);
+        ctx.restore();
+
+        // Head above shoulders
+        const headX = shoulderX + Math.sin(leanAngle) * 11;
+        const headY = shoulderY - Math.cos(leanAngle) * 12;
+
+        let faceState = 'strain';
+        if (mood === 'pullWin') faceState = 'happy';
+        else if (mood === 'stumble' || (team === 1 && normRope > 0.55) || (team === 2 && normRope < -0.55)) {
+          faceState = 'panic';
+        }
+        drawCharacterHead(headX, headY, facing, skinColor, hairColor, faceState);
+
+        // Arms gripping the rope tightly!
+        const gripX = anchorX + facing * (22 - heaveWave * 3.5);
+        const gripY = ropeY;
+
+        ctx.strokeStyle = jerseyMain;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.moveTo(shoulderX, shoulderY + 4);
+        ctx.quadraticCurveTo(
+          (shoulderX + gripX) * 0.5,
+          shoulderY + 12,
+          gripX,
+          gripY
+        );
+        ctx.stroke();
+
+        // Hands gripping rope
+        ctx.fillStyle = skinColor;
+        ctx.beginPath();
+        ctx.arc(gripX, gripY, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(gripX - facing * 6, gripY + 0.5, 4.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawSweaterDots(cx, cy, dotColor) {
+        ctx.fillStyle = dotColor;
+        const offsets = [
+          [-6, -6], [0, -8], [6, -6],
+          [-5, 1], [2, 0], [6, 3],
+          [-3, 7], [4, 8]
+        ];
+        offsets.forEach(([dx, dy]) => {
+          ctx.beginPath();
+          ctx.arc(cx + dx, cy + dy, 1.7, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      function drawCharacterHead(hx, hy, facing, skinColor, hairColor, expression) {
+        // Neck & Head circle
+        ctx.fillStyle = skinColor;
+        ctx.beginPath();
+        ctx.arc(hx, hy, 11.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stylish cartoon hair
+        ctx.fillStyle = hairColor;
+        ctx.beginPath();
+        ctx.arc(hx - facing * 1.5, hy - 2.5, 11.8, Math.PI * 0.92, Math.PI * 2.08);
+        ctx.fill();
+
+        const eyeX = hx + facing * 4.5;
+        const eyeY = hy - 1;
+
+        if (expression === 'happy') {
+          // Happy cheering curved eye & big smile
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(eyeX, eyeY, 2.5, Math.PI, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#991b1b';
+          ctx.beginPath();
+          ctx.arc(hx + facing * 4, hy + 4, 4, 0, Math.PI);
+          ctx.fill();
+        } else if (expression === 'panic') {
+          // Wide panicked eye + open O gasp!
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(eyeX, eyeY, 3.4, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(eyeX + facing * 0.8, eyeY, 1.6, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#7f1d1d';
+          ctx.beginPath();
+          ctx.ellipse(hx + facing * 4.5, hy + 5, 2.6, 3.4, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Determined straining brow & gritted teeth
+          ctx.fillStyle = '#0f172a';
+          ctx.beginPath();
+          ctx.arc(eyeX, eyeY + 0.5, 1.9, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Determined angled eyebrow
+          ctx.strokeStyle = hairColor;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(eyeX - 3, eyeY - 3.5);
+          ctx.lineTo(eyeX + 3, eyeY - 2);
+          ctx.stroke();
+
+          // Gritted effort mouth
+          ctx.fillStyle = '#ffffff';
+          roundRect(ctx, hx + facing * 1.5, hy + 3.5, 6.5, 3.5, 1.5);
+          ctx.fill();
+          ctx.strokeStyle = '#475569';
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+      }
+
+      function drawMiniStar(x, y, r, color) {
+        ctx.save();
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const a1 = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+          const a2 = a1 + Math.PI / 5;
+          ctx.lineTo(x + Math.cos(a1) * r, y + Math.sin(a1) * r);
+          ctx.lineTo(x + Math.cos(a2) * (r * 0.45), y + Math.sin(a2) * (r * 0.45));
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function roundRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+      }
+
+      // Main 60fps Render Step
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+
+        const groundY = height * 0.77;
+        const maxShiftPx = width * 0.27;
+        const heaveOsc = !gameState.isOver ? Math.sin(animTime * 5.6) * 0.012 : 0;
+        const ropeCenterX = width * 0.5 + (normRope + heaveOsc) * maxShiftPx;
+        const ropeBaseY = groundY - 40;
+
+        // 1. Subtle Split Territory Backdrop + Clean Floor
+        ctx.fillStyle = 'rgba(239, 246, 255, 0.55)';
+        ctx.fillRect(0, 0, width * 0.5, groundY);
+        ctx.fillStyle = 'rgba(255, 241, 242, 0.55)';
+        ctx.fillRect(width * 0.5, 0, width * 0.5, groundY);
+
+        // Floor surface
+        const floorGrad = ctx.createLinearGradient(0, groundY, 0, height);
+        floorGrad.addColorStop(0, '#f1f5f9');
+        floorGrad.addColorStop(1, '#e2e8f0');
+        ctx.fillStyle = floorGrad;
+        ctx.fillRect(0, groundY, width, height - groundY);
+
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, groundY);
+        ctx.lineTo(width, groundY);
+        ctx.stroke();
+
+        // Center Vertical Dashed Line (matching reference screenshot!)
+        ctx.save();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(width * 0.5, 10);
+        ctx.lineTo(width * 0.5, groundY + 28);
+        ctx.stroke();
+        ctx.restore();
+
+        // Left (Blue) & Right (Red) Goal Line Floor Markers
+        const leftGoalX = width * 0.5 - maxShiftPx;
+        const rightGoalX = width * 0.5 + maxShiftPx;
+
+        // Blue Goal Post Marker
+        ctx.fillStyle = 'rgba(37, 99, 235, 0.14)';
+        ctx.fillRect(0, groundY - 6, leftGoalX, 6);
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(leftGoalX, groundY - 16);
+        ctx.lineTo(leftGoalX, groundY + 12);
+        ctx.stroke();
+
+        // Red Goal Post Marker
+        ctx.fillStyle = 'rgba(225, 29, 72, 0.14)';
+        ctx.fillRect(rightGoalX, groundY - 6, width - rightGoalX, 6);
+        ctx.strokeStyle = '#e11d48';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(rightGoalX, groundY - 16);
+        ctx.lineTo(rightGoalX, groundY + 12);
+        ctx.stroke();
+
+        // 2. Floor Skid Marks
+        skidMarks.forEach(sm => {
+          ctx.save();
+          ctx.strokeStyle = `rgba(100, 116, 139, ${sm.alpha})`;
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(sm.x, sm.y);
+          ctx.lineTo(sm.x + sm.len, sm.y);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 3. Action Speed Lines
+        speedLines.forEach(l => {
+          const alpha = Math.max(0, l.life / l.maxLife);
+          ctx.save();
+          ctx.strokeStyle = l.color;
+          ctx.globalAlpha = alpha * 0.75;
+          ctx.lineWidth = 3;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(l.x, l.y);
+          ctx.lineTo(l.x + l.dir * l.len, l.y);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        // 4. Determine Character Moods
+        let blueMood = 'strain';
+        let redMood = 'strain';
+        if (gameState.isOver) {
+          if (gameState.winner === 1) {
+            blueMood = 'celebrate';
+            redMood = 'tumble';
+          } else if (gameState.winner === 2) {
+            blueMood = 'tumble';
+            redMood = 'celebrate';
+          } else {
+            blueMood = 'celebrate';
+            redMood = 'celebrate';
+          }
+        } else if (pullBurstTimer > 0) {
+          if (pullBurstSide === 1) {
+            blueMood = 'pullWin';
+            redMood = 'stumble';
+          } else if (pullBurstSide === 2) {
+            blueMood = 'stumble';
+            redMood = 'pullWin';
+          }
+        }
+
+        // 5. Draw Rope Behind/Through Hands (when not tumbled, taut; when over, slack on ground)
+        const ropeLeftEnd = ropeCenterX - 152;
+        const ropeRightEnd = ropeCenterX + 152;
+
+        if (!gameState.isOver) {
+          ctx.save();
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 6;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+
+          // Taut rope with dynamic shockwave vibration when yanked!
+          const segments = 28;
+          for (let i = 0; i <= segments; i++) {
+            const u = i / segments;
+            const rx = ropeLeftEnd + (ropeRightEnd - ropeLeftEnd) * u;
+            let waveY = 0;
+            if (ropeWaveTimer > 0) {
+              const amp = (ropeWaveTimer / 0.55) * 6.5;
+              waveY = Math.sin(u * Math.PI * 5 - animTime * 32) * amp * Math.sin(u * Math.PI);
+            } else {
+              // Subtle taut vibration
+              waveY = Math.sin(u * Math.PI) * 1.2 + Math.sin(animTime * 22 + u * 10) * 0.4;
+            }
+            const ry = ropeBaseY + waveY;
+            if (i === 0) ctx.moveTo(rx, ry);
+            else ctx.lineTo(rx, ry);
+          }
+
+          // Slack tail ends drooping behind anchor pullers
+          ctx.quadraticCurveTo(ropeRightEnd + 16, ropeBaseY + 14, ropeRightEnd + 22, groundY - 4);
+          ctx.stroke();
+
+          // Left tail end drooping
+          ctx.beginPath();
+          ctx.moveTo(ropeLeftEnd, ropeBaseY);
+          ctx.quadraticCurveTo(ropeLeftEnd - 16, ropeBaseY + 14, ropeLeftEnd - 22, groundY - 4);
+          ctx.stroke();
+
+          // Highlight braid stripe on rope
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([5, 5]);
+          ctx.beginPath();
+          ctx.moveTo(ropeLeftEnd, ropeBaseY - 1);
+          ctx.lineTo(ropeRightEnd, ropeBaseY - 1);
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          // Rope lying slack on floor after victory
+          ctx.save();
+          ctx.strokeStyle = '#78350f';
+          ctx.lineWidth = 5.5;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(ropeCenterX - 110, groundY - 3);
+          ctx.quadraticCurveTo(ropeCenterX, groundY + 4, ropeCenterX + 110, groundY - 3);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 6. Draw the 4 Expressive Cartoon Students (2 Blue on Left, 2 Red on Right)
+        drawPullerCharacter({
+          anchorX: ropeCenterX - 116,
+          groundY,
+          facing: 1,
+          team: 1,
+          phaseOffset: 0.35,
+          ropeY: ropeBaseY,
+          mood: blueMood
+        });
+        drawPullerCharacter({
+          anchorX: ropeCenterX - 64,
+          groundY,
+          facing: 1,
+          team: 1,
+          phaseOffset: 0,
+          ropeY: ropeBaseY,
+          mood: blueMood
+        });
+
+        drawPullerCharacter({
+          anchorX: ropeCenterX + 64,
+          groundY,
+          facing: -1,
+          team: 2,
+          phaseOffset: 0.18,
+          ropeY: ropeBaseY,
+          mood: redMood
+        });
+        drawPullerCharacter({
+          anchorX: ropeCenterX + 116,
+          groundY,
+          facing: -1,
+          team: 2,
+          phaseOffset: 0.52,
+          ropeY: ropeBaseY,
+          mood: redMood
+        });
+
+        // 7. Center Pendulum Red Ribbon / Flag on Rope
+        const flagY = gameState.isOver ? groundY - 4 : ropeBaseY;
+        ctx.save();
+        ctx.translate(ropeCenterX, flagY);
+        ctx.rotate(gameState.isOver ? 0.4 : ribbonAngle);
+
+        // Knot collar
+        ctx.fillStyle = '#facc15';
+        roundRect(ctx, -5, -5, 10, 9, 2.5);
+        ctx.fill();
+
+        // Swinging red pennant ribbon
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.moveTo(-5, 3);
+        ctx.lineTo(5, 3);
+        ctx.lineTo(7, 25);
+        ctx.lineTo(0, 19);
+        ctx.lineTo(-7, 25);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+
+        // 8. Draw Dust Clouds
+        dustParticles.forEach(p => {
+          const alpha = Math.max(0, p.life / p.maxLife);
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.85;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // 9. Draw Sweat Droplets
+        sweatDrops.forEach(s => {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, s.life * 2.2);
+          ctx.fillStyle = '#38bdf8';
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, 3.2, 0, Math.PI * 2);
+          ctx.moveTo(s.x - 3, s.y - 1);
+          ctx.lineTo(s.x, s.y - 7);
+          ctx.lineTo(s.x + 3, s.y - 1);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        // 10. Draw Floating +1 PULL / STREAK Callouts
+        floatingTexts.forEach(ft => {
+          const alpha = Math.min(1, ft.life / (ft.maxLife * 0.45));
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.font = "700 15px 'Fredoka', sans-serif";
+          ctx.textAlign = 'center';
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#ffffff';
+          ctx.strokeText(ft.text, ft.x, ft.y);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ctx.restore();
+        });
+
+        // 11. Draw Confetti Cannon Ribbons
+        confetti.forEach(c => {
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w * 0.5, -c.h * 0.5, c.w, c.h);
+          ctx.restore();
+        });
+      }
+
+      function loop(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+        lastFrameTime = now;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      function init() {
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        lastFrameTime = performance.now();
+        requestAnimationFrame(loop);
+      }
+
+      return {
+        init,
+        resizeCanvas,
+        setTargetFraction,
+        resetVisuals,
+        triggerHeave,
+        triggerVictoryExplosion
+      };
+    })();
+
+    // =========================================================================
+    // 5. MULTI-TOUCH ZERO-DELAY QWERTY KEYPADS & UI RENDERING
+    // =========================================================================
+    const QWERTY_LAYOUT = [
+      ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+      ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+      ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
+    ];
+
+    // Helper for instantaneous simultaneous multi-touch pointerdown response
+    function bindFastPress(el, handler) {
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        el.classList.add('key-pressed');
+        handler(e);
+      });
+      const release = () => el.classList.remove('key-pressed');
+      el.addEventListener('pointerup', release);
+      el.addEventListener('pointercancel', release);
+      el.addEventListener('pointerleave', release);
+      // Keyboard accessibility fallback (Enter/Space on focused button)
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handler(e);
+        }
+      });
+    }
+
+    function buildTeamKeypad(containerId, teamNum) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+
+      QWERTY_LAYOUT.forEach((row, rIdx) => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'flex justify-center gap-1 sm:gap-1.5';
+        if (rIdx === 1) rowDiv.classList.add('px-2');
+        if (rIdx === 2) rowDiv.classList.add('px-5');
+
+        row.forEach(letter => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = letter;
+          btn.setAttribute('aria-label', `${teamNum === 1 ? 'Blue' : 'Red'} letter ${letter}`);
+          const hoverTint = teamNum === 1
+            ? 'hover:bg-blue-50 active:bg-blue-100'
+            : 'hover:bg-rose-50 active:bg-rose-100';
+          btn.className = `touch-key flex-1 max-w-[38px] h-9 sm:h-10 rounded-lg bg-white ${hoverTint} text-slate-800 border border-slate-300 font-display font-semibold text-sm sm:text-base flex items-center justify-center`;
+
+          bindFastPress(btn, () => {
+            SoundFX.keyPop(teamNum === 2);
+            typeLetter(teamNum, letter.toLowerCase());
+          });
+
+          rowDiv.appendChild(btn);
+        });
+
+        container.appendChild(rowDiv);
+      });
+    }
+
+    function renderTeamPanel(teamNum) {
+      const p = teamNum === 1 ? gameState.p1 : gameState.p2;
+      const prefix = teamNum === 1 ? 'p1' : 'p2';
+
+      document.getElementById(`${prefix}HeaderScore`).textContent = p.score;
+      document.getElementById(`${prefix}StreakPill`).textContent = `🔥 ${p.streak}`;
+
+      if (p.verb) {
+        document.getElementById(`${prefix}BaseVerb`).textContent = p.verb.base.toUpperCase();
+        document.getElementById(`${prefix}CategoryTag`).textContent = p.verb.label;
+
+        const hintEl = document.getElementById(`${prefix}HintText`);
+        if (gameState.showHints) {
+          const accent = teamNum === 1 ? 'decoration-blue-500 text-blue-800' : 'decoration-rose-500 text-rose-800';
+          const safeHint = p.verb.hint.replace('___', `<span class="underline ${accent} font-bold">___</span>`);
+          hintEl.innerHTML = `"${safeHint}"`;
+          hintEl.classList.remove('invisible');
+        } else {
+          hintEl.classList.add('invisible');
+        }
+      }
+
+      renderLetterTiles(teamNum, p);
+    }
+
+    function renderLetterTiles(teamNum, p) {
+      const prefix = teamNum === 1 ? 'p1' : 'p2';
+      const wrap = document.getElementById(`${prefix}TilesWrap`);
+      const placeholder = document.getElementById(`${prefix}Placeholder`);
+
+      if (p.typed.length === 0) {
+        wrap.innerHTML = '';
+        placeholder.classList.remove('hidden');
+        p.lastTypedLen = 0;
+        return;
+      }
+
+      placeholder.classList.add('hidden');
+      const pillColors = teamNum === 1
+        ? 'bg-blue-600 text-white border-blue-700'
+        : 'bg-rose-600 text-white border-rose-700';
+
+      wrap.innerHTML = '';
+      for (let i = 0; i < p.typed.length; i++) {
+        const ch = p.typed[i].toUpperCase();
+        const span = document.createElement('span');
+        const isNewest = i >= p.lastTypedLen;
+        span.className = `inline-flex items-center justify-center min-w-[24px] sm:min-w-[27px] h-7 sm:h-8 px-1.5 rounded-lg font-display font-bold text-sm sm:text-base border-b-2 shadow-2xs ${pillColors} ${isNewest ? 'letter-tile-pop' : ''}`;
+        span.textContent = ch;
+        wrap.appendChild(span);
+      }
+
+      // Blinking cursor bar at end
+      const caret = document.createElement('span');
+      caret.className = `w-0.5 h-6 rounded-full ${teamNum === 1 ? 'bg-blue-500' : 'bg-rose-500'} caret-blink ml-0.5`;
+      wrap.appendChild(caret);
+
+      p.lastTypedLen = p.typed.length;
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, sec);
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function renderArenaHeader() {
+      document.getElementById('arenaP1Name').textContent = gameState.p1.name;
+      document.getElementById('arenaP2Name').textContent = gameState.p2.name;
+      document.getElementById('arenaP1Score').textContent = gameState.p1.score;
+      document.getElementById('arenaP2Score').textContent = gameState.p2.score;
+      document.getElementById('goalLeftLabel').textContent = gameState.p1.name;
+      document.getElementById('goalRightLabel').textContent = gameState.p2.name;
+
+      const timerEl = document.getElementById('arenaTimerDisplay');
+      const goalSub = document.getElementById('arenaGoalSubtext');
+      const isRush = gameState.mode === 'rush60' || gameState.mode === 'rush90';
+
+      if (isRush) {
+        timerEl.textContent = formatClock(gameState.remainingSec);
+        timerEl.className = `font-mono font-extrabold text-xs sm:text-sm ${gameState.remainingSec <= 10 ? 'text-rose-600' : 'text-slate-800'}`;
+        goalSub.textContent = `Time Rush • Max ±${gameState.maxSteps}`;
+      } else {
+        timerEl.textContent = formatClock(gameState.elapsedSec);
+        timerEl.className = 'font-mono font-extrabold text-xs sm:text-sm text-slate-800';
+        goalSub.textContent = `Goal: ±${gameState.maxSteps} Steps`;
+      }
+
+      // Tug meter bar & knob
+      const frac = gameState.ropeStep / gameState.maxSteps; // -1 to +1
+      const pct = ((frac + 1) * 0.5) * 100;
+      const clampedPct = Math.max(3, Math.min(97, pct));
+      const fill = document.getElementById('tugMeterFill');
+      const knob = document.getElementById('tugMeterKnob');
+
+      fill.style.width = `${clampedPct}%`;
+      knob.style.left = `${clampedPct}%`;
+
+      if (gameState.ropeStep < 0) {
+        fill.style.background = 'linear-gradient(90deg, #1d4ed8, #3b82f6)';
+        document.getElementById('ropeNumericReadout').textContent =
+          `${gameState.p1.name} +${Math.abs(gameState.ropeStep)}`;
+      } else if (gameState.ropeStep > 0) {
+        fill.style.background = 'linear-gradient(90deg, #fb7185, #e11d48)';
+        document.getElementById('ropeNumericReadout').textContent =
+          `${gameState.p2.name} +${gameState.ropeStep}`;
+      } else {
+        fill.style.background = 'linear-gradient(90deg, #3b82f6, #f43f5e)';
+        document.getElementById('ropeNumericReadout').textContent = 'Dead Even (0)';
+      }
+
+      document.getElementById('poolCounter').textContent = `${gameState.activePool.length} verbs`;
+    }
+
+    function flashFeedback(teamNum, msg, status) {
+      const prefix = teamNum === 1 ? 'p1' : 'p2';
+      const msgEl = document.getElementById(`${prefix}FeedbackMsg`);
+      const boxEl = document.getElementById(`${prefix}AnswerBox`);
+      const cardEl = document.getElementById(`${prefix}Card`);
+
+      msgEl.textContent = msg;
+      msgEl.className = 'text-xs font-extrabold h-4 truncate ' + (
+        status === 'correct' ? 'text-emerald-600' :
+        status === 'wrong' ? 'text-rose-600' : 'text-slate-500'
+      );
+
+      boxEl.classList.remove('animate-success-pop', 'bg-emerald-100/80', 'border-emerald-500', 'bg-rose-100/80', 'border-rose-500');
+      cardEl.classList.remove('animate-card-shake');
+      void boxEl.offsetWidth;
+
+      if (status === 'correct') {
+        boxEl.classList.add('animate-success-pop', 'bg-emerald-100/80', 'border-emerald-500');
+        setTimeout(() => {
+          boxEl.classList.remove('bg-emerald-100/80', 'border-emerald-500');
+        }, 360);
+      } else if (status === 'wrong') {
+        cardEl.classList.add('animate-card-shake');
+        boxEl.classList.add('bg-rose-100/80', 'border-rose-500');
+        setTimeout(() => {
+          boxEl.classList.remove('bg-rose-100/80', 'border-rose-500');
+        }, 380);
+      }
+    }
+
+    // =========================================================================
+    // 6. GAMEPLAY ACTIONS, SCORING & MATCH LIFECYCLE
+    // =========================================================================
+    function typeLetter(teamNum, ch) {
+      if (gameState.isOver) return;
+      const p = teamNum === 1 ? gameState.p1 : gameState.p2;
+      if (p.typed.length >= 18) return;
+      p.typed += ch;
+      renderLetterTiles(teamNum, p);
+    }
+
+    function deleteLetter(teamNum) {
+      if (gameState.isOver) return;
+      const p = teamNum === 1 ? gameState.p1 : gameState.p2;
+      if (p.typed.length === 0) return;
+      p.typed = p.typed.slice(0, -1);
+      p.lastTypedLen = p.typed.length;
+      renderLetterTiles(teamNum, p);
+    }
+
+    function clearWord(teamNum) {
+      if (gameState.isOver) return;
+      const p = teamNum === 1 ? gameState.p1 : gameState.p2;
+      p.typed = '';
+      p.lastTypedLen = 0;
+      flashFeedback(teamNum, '', 'neutral');
+      renderLetterTiles(teamNum, p);
+    }
+
+    function skipVerb(teamNum) {
+      if (gameState.isOver) return;
+      const p = teamNum === 1 ? gameState.p1 : gameState.p2;
+      const skipped = p.verb ? `${p.verb.base} → ${p.verb.pp}` : '';
+      p.streak = 0;
+      nextVerbForTeam(p);
+      flashFeedback(teamNum, skipped ? `Skipped (${skipped})` : 'New word!', 'neutral');
+      renderTeamPanel(teamNum);
+    }
+
+    function submitAnswer(teamNum) {
+      if (gameState.isOver) return;
+      const p = teamNum === 1 ? gameState.p1 : gameState.p2;
+      if (!p.verb) return;
+
+      const attempt = p.typed.trim().toLowerCase();
+      if (!attempt) {
+        SoundFX.wrongBuzz();
+        flashFeedback(teamNum, 'Spell the word first!', 'wrong');
+        return;
+      }
+
+      p.attempts += 1;
+      const target = p.verb.pp.toLowerCase();
+
+      if (attempt === target) {
+        // CORRECT SPELLING -> HEAVE-HO!
+        p.score += 1;
+        p.streak += 1;
+        const solvedBase = p.verb.base;
+        const solvedPP = p.verb.pp;
+
+        const pullDir = teamNum === 1 ? -1 : 1;
+        gameState.ropeStep = Math.max(-gameState.maxSteps, Math.min(gameState.maxSteps, gameState.ropeStep + pullDir));
+
+        SoundFX.heavePull();
+        ArenaAnim.setTargetFraction(gameState.ropeStep / gameState.maxSteps);
+        ArenaAnim.triggerHeave(teamNum, solvedPP, p.streak);
+
+        // Subtle impact jolt on center arena card
+        const arenaCard = document.getElementById('arenaCard');
+        arenaCard.classList.remove('jolt-left', 'jolt-right');
+        void arenaCard.offsetWidth;
+        arenaCard.classList.add(teamNum === 1 ? 'jolt-left' : 'jolt-right');
+
+        flashFeedback(teamNum, `✓ ${solvedPP.toUpperCase()}! Nice pull!`, 'correct');
+        document.getElementById('liveTicker').textContent =
+          `💪 ${p.name} spelled "${solvedPP}" (${solvedBase}) and yanked the rope!`;
+
+        nextVerbForTeam(p);
+        renderTeamPanel(teamNum);
+        renderArenaHeader();
+        evaluateVictory(false);
+      } else {
+        // WRONG SPELLING -> SHAKE & NUDGE WITHOUT FREEZING OTHER TEAM
+        p.streak = 0;
+        SoundFX.wrongBuzz();
+
+        // Give a helpful gentle pattern nudge (first letter + length)
+        const patternHint = `${target[0].toUpperCase()}${'_'.repeat(Math.max(1, target.length - 1))} (${target.length} letters)`;
+        flashFeedback(teamNum, `Try again! Hint: ${patternHint}`, 'wrong');
+        document.getElementById('liveTicker').textContent =
+          `⚡ ${p.name} tried "${attempt}" for "${p.verb.base}" — keep trying!`;
+      }
+    }
+
+    function evaluateVictory(timeExpired) {
+      if (gameState.isOver) return;
+
+      if (gameState.ropeStep <= -gameState.maxSteps) {
+        concludeMatch(1, `${gameState.p1.name} pulled the ribbon all the way across the goal line!`);
+      } else if (gameState.ropeStep >= gameState.maxSteps) {
+        concludeMatch(2, `${gameState.p2.name} pulled the ribbon all the way across the goal line!`);
+      } else if (timeExpired) {
+        if (gameState.ropeStep < 0) {
+          concludeMatch(1, `Time's up! ${gameState.p1.name} held the rope advantage!`);
+        } else if (gameState.ropeStep > 0) {
+          concludeMatch(2, `Time's up! ${gameState.p2.name} held the rope advantage!`);
+        } else if (gameState.p1.score > gameState.p2.score) {
+          concludeMatch(1, `Time's up! Rope tied at 0, ${gameState.p1.name} won on total words!`);
+        } else if (gameState.p2.score > gameState.p1.score) {
+          concludeMatch(2, `Time's up! Rope tied at 0, ${gameState.p2.name} won on total words!`);
+        } else {
+          concludeMatch(0, `Incredible! Dead-even tie in both rope position and score!`);
+        }
+      }
+    }
+
+    function concludeMatch(winnerNum, reasonText) {
+      gameState.isOver = true;
+      gameState.winner = winnerNum;
+      clearInterval(gameState.clockTimer);
+      gameState.clockTimer = null;
+
+      SoundFX.victoryFanfare();
+      ArenaAnim.triggerVictoryExplosion(winnerNum);
+
+      const emojiEl = document.getElementById('victoryEmoji');
+      const headlineEl = document.getElementById('victoryHeadline');
+      if (winnerNum === 1) {
+        emojiEl.textContent = '🐯🏆';
+        headlineEl.textContent = `${gameState.p1.name} Win!`;
+        headlineEl.className = 'font-display font-bold text-2xl sm:text-3xl text-blue-700';
+      } else if (winnerNum === 2) {
+        emojiEl.textContent = '🐼🏆';
+        headlineEl.textContent = `${gameState.p2.name} Win!`;
+        headlineEl.className = 'font-display font-bold text-2xl sm:text-3xl text-rose-600';
+      } else {
+        emojiEl.textContent = '🤝✨';
+        headlineEl.textContent = `Epic Draw!`;
+        headlineEl.className = 'font-display font-bold text-2xl sm:text-3xl text-slate-800';
+      }
+
+      document.getElementById('victorySubtext').textContent = reasonText;
+
+      document.getElementById('statP1Name').textContent = gameState.p1.name;
+      document.getElementById('statP1Score').textContent = gameState.p1.score;
+      const acc1 = gameState.p1.attempts > 0 ? Math.round((gameState.p1.score / gameState.p1.attempts) * 100) : 100;
+      document.getElementById('statP1Acc').textContent = `Accuracy: ${acc1}% (${gameState.p1.score}/${gameState.p1.attempts})`;
+
+      document.getElementById('statP2Name').textContent = gameState.p2.name;
+      document.getElementById('statP2Score').textContent = gameState.p2.score;
+      const acc2 = gameState.p2.attempts > 0 ? Math.round((gameState.p2.score / gameState.p2.attempts) * 100) : 100;
+      document.getElementById('statP2Acc').textContent = `Accuracy: ${acc2}% (${gameState.p2.score}/${gameState.p2.attempts})`;
+
+      // Show celebration card after brief beat so kids enjoy the cartoon tumble & confetti!
+      setTimeout(() => {
+        if (gameState.isOver) {
+          document.getElementById('victoryModal').classList.remove('hidden');
+        }
+      }, 650);
+    }
+
+    function startNewMatch() {
+      clearInterval(gameState.clockTimer);
+      gameState.clockTimer = null;
+
+      gameState.mode = document.getElementById('modeSelect').value;
+      gameState.category = document.getElementById('categorySelect').value;
+      gameState.maxSteps = gameState.mode === 'tug7' ? 7 : 5;
+      gameState.ropeStep = 0;
+      gameState.elapsedSec = 0;
+      gameState.remainingSec = gameState.mode === 'rush60' ? 60 : 90;
+      gameState.isOver = false;
+      gameState.winner = 0;
+      gameState.activePool = buildFilteredPool();
+
+      const p1Name = document.getElementById('p1NameInput').value.trim() || 'Tigers';
+      const p2Name = document.getElementById('p2NameInput').value.trim() || 'Pandas';
+
+      gameState.p1 = createTeamState(p1Name);
+      gameState.p2 = createTeamState(p2Name);
+
+      nextVerbForTeam(gameState.p1);
+      nextVerbForTeam(gameState.p2);
+
+      ArenaAnim.resetVisuals();
+      flashFeedback(1, '', 'neutral');
+      flashFeedback(2, '', 'neutral');
+      document.getElementById('victoryModal').classList.add('hidden');
+      document.getElementById('liveTicker').textContent =
+        '🏁 Match live! Both teams can tap letters at the exact same time!';
+
+      renderTeamPanel(1);
+      renderTeamPanel(2);
+      renderArenaHeader();
+
+      gameState.clockTimer = setInterval(() => {
+        if (gameState.isOver) return;
+        gameState.elapsedSec += 1;
+        if (gameState.mode === 'rush60' || gameState.mode === 'rush90') {
+          gameState.remainingSec -= 1;
+          if (gameState.remainingSec > 0 && gameState.remainingSec <= 10) {
+            SoundFX.tick();
+          }
+          renderArenaHeader();
+          if (gameState.remainingSec <= 0) {
+            evaluateVictory(true);
+          }
+        } else {
+          renderArenaHeader();
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // 7. WIRE ALL CONTROLS & KEYBOARD SUPPORT
+    // =========================================================================
+    function initControls() {
+      buildTeamKeypad('p1KeypadRows', 1);
+      buildTeamKeypad('p2KeypadRows', 2);
+
+      // Action buttons with zero-delay pointerdown
+      bindFastPress(document.getElementById('p1BackBtn'), () => { SoundFX.backspace(); deleteLetter(1); });
+      bindFastPress(document.getElementById('p1ClearBtn'), () => { SoundFX.backspace(); clearWord(1); });
+      bindFastPress(document.getElementById('p1SubmitBtn'), () => submitAnswer(1));
+      bindFastPress(document.getElementById('p1SkipBtn'), () => { SoundFX.keyPop(false); skipVerb(1); });
+
+      bindFastPress(document.getElementById('p2BackBtn'), () => { SoundFX.backspace(); deleteLetter(2); });
+      bindFastPress(document.getElementById('p2ClearBtn'), () => { SoundFX.backspace(); clearWord(2); });
+      bindFastPress(document.getElementById('p2SubmitBtn'), () => submitAnswer(2));
+      bindFastPress(document.getElementById('p2SkipBtn'), () => { SoundFX.keyPop(true); skipVerb(2); });
+
+      // Editable Team Names
+      document.getElementById('p1NameInput').addEventListener('input', (e) => {
+        gameState.p1.name = e.target.value.trim() || 'Tigers';
+        renderArenaHeader();
+      });
+      document.getElementById('p2NameInput').addEventListener('input', (e) => {
+        gameState.p2.name = e.target.value.trim() || 'Pandas';
+        renderArenaHeader();
+      });
+
+      // Top bar controls
+      document.getElementById('btnResetMatch').addEventListener('click', startNewMatch);
+      document.getElementById('modeSelect').addEventListener('change', startNewMatch);
+      document.getElementById('categorySelect').addEventListener('change', startNewMatch);
+      document.getElementById('btnPlayAgain').addEventListener('click', startNewMatch);
+
+      // Hint toggle
+      document.getElementById('btnHintToggle').addEventListener('click', () => {
+        gameState.showHints = !gameState.showHints;
+        document.getElementById('hintToggleLabel').textContent = gameState.showHints ? 'Hints: On' : 'Hints: Off';
+        renderTeamPanel(1);
+        renderTeamPanel(2);
+      });
+
+      // Physical keyboard target toggle (Tab also switches!)
+      const kbBtn = document.getElementById('btnKbTarget');
+      function updateKbBadge() {
+        const isBlue = gameState.kbTarget === 1;
+        document.getElementById('kbTargetLabel').textContent = isBlue ? 'Keys: Blue' : 'Keys: Red';
+        kbBtn.className = isBlue
+          ? 'hidden md:flex px-2.5 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 transition items-center gap-1'
+          : 'hidden md:flex px-2.5 py-1.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 transition items-center gap-1';
+      }
+      kbBtn.addEventListener('click', () => {
+        gameState.kbTarget = gameState.kbTarget === 1 ? 2 : 1;
+        updateKbBadge();
+      });
+
+      // Sound toggle
+      document.getElementById('btnSoundToggle').addEventListener('click', () => {
+        const next = !SoundFX.isEnabled();
+        SoundFX.setEnabled(next);
+        document.getElementById('soundIcon').textContent = next ? '🔊' : '🔇';
+      });
+
+      // Grammar tips modal
+      const tipsModal = document.getElementById('tipsModal');
+      document.getElementById('btnTipsModal').addEventListener('click', () => tipsModal.classList.remove('hidden'));
+      document.getElementById('closeTipsBtn').addEventListener('click', () => tipsModal.classList.add('hidden'));
+      document.getElementById('gotItTipsBtn').addEventListener('click', () => tipsModal.classList.add('hidden'));
+
+      // Physical keyboard typing support (press Tab to toggle between Blue & Red team on a laptop)
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+        if (!tipsModal.classList.contains('hidden')) return;
+        if (gameState.isOver) return;
+
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          gameState.kbTarget = gameState.kbTarget === 1 ? 2 : 1;
+          updateKbBadge();
+          return;
+        }
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          submitAnswer(gameState.kbTarget);
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          SoundFX.backspace();
+          deleteLetter(gameState.kbTarget);
+        } else if (/^[a-zA-Z]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          SoundFX.keyPop(gameState.kbTarget === 2);
+          typeLetter(gameState.kbTarget, e.key.toLowerCase());
+        }
+      });
+    }
+
+    // Boot everything smoothly on window load
+    window.onload = function () {
+      initControls();
+      ArenaAnim.init();
+      startNewMatch();
+    };
+  </script>
+</body>
+</html>
